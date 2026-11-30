@@ -223,16 +223,16 @@ mode "resize" {
     # right will grow the containers width
     # up will shrink the containers height
     # down will grow the containers height
-    bindsym $left resize shrink width 10px
-    bindsym $down resize grow height 10px
-    bindsym $up resize shrink height 10px
-    bindsym $right resize grow width 10px
+    bindsym $left resize shrink width 35px
+    bindsym $down resize grow height 35px
+    bindsym $up resize shrink height 35px
+    bindsym $right resize grow width 35px
 
     # Ditto, with arrow keys
-    bindsym Left resize shrink width 10px
-    bindsym Down resize grow height 10px
-    bindsym Up resize shrink height 10px
-    bindsym Right resize grow width 10px
+    bindsym Left resize shrink width 35px
+    bindsym Down resize grow height 35px
+    bindsym Up resize shrink height 35px
+    bindsym Right resize grow width 35px
 
     # Return to default mode
     bindsym Return mode "default"
@@ -281,3 +281,17 @@ bindsym XF86MonBrightnessDown exec \
         'STEP="$brightness_step" && ddcutil setvcp 10 - 5 || brightnessctl -q set ${STEP:-5}%- && $brightness_notification_cmd'
 bindsym XF86MonBrightnessUp exec \
         'STEP="$brightness_step" && ddcutil setvcp 10 + 5 || brightnessctl -q set +${STEP:-5}% && $brightness_notification_cmd'
+
+# extra
+bindsym {
+    $mod+Shift+u exec \
+        $volume_helper_cmd --limit "$volume_limit" --increase "$volume_step"
+    $mod+Shift+n exec \
+        $volume_helper_cmd --limit "$volume_limit" --decrease "$volume_step"
+    $mod+Shift+m exec pactl set-sink-mute @DEFAULT_SINK@ toggle && $volume_helper_cmd
+
+    $mod+Ctrl+n exec \
+        'STEP="$brightness_step" && ddcutil setvcp 10 - 5 || brightnessctl -q set ${STEP:-5}%- && $brightness_notification_cmd'
+    $mod+Ctrl+u exec \
+        'STEP="$brightness_step" && ddcutil setvcp 10 + 5 || brightnessctl -q set +${STEP:-5}% && $brightness_notification_cmd'
+}
