@@ -7,6 +7,10 @@ main() {
     sudo apt upgrade
   fi
 
+  if command -v dnf >/dev/null; then
+    sudo dnf update
+  fi
+
   if command -v snap >/dev/null; then
     sudo snap refresh
   fi
@@ -27,10 +31,6 @@ main() {
 
   if command -v cargo >/dev/null; then
     cargo install-update -a
-  fi
-
-  if command -v dnf >/dev/null; then
-    sudo dnf update
   fi
 }
 
