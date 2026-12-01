@@ -4,6 +4,25 @@
 #
 # Read `man 5 sway` for a complete reference.
 
+# Palette variables
+set $norm-bg    #1C1917
+set $norm-fg    #CFC1BA
+set $sel-bg     #2C363C
+set $sel-fg     #F0EDEC
+set $visible-bg #1C1917
+set $visible-fg #F0EDEC
+set $urgent-bg  #A8334C
+set $urgent-fg  #F0EDEC
+
+# Window borders & title bars
+# class                 border      bg          text        indicator   child_border
+client.focused          $sel-bg     $sel-bg     $sel-fg     $sel-fg     $sel-bg
+client.focused_inactive $visible-bg $visible-bg $visible-fg $norm-fg    $visible-bg
+client.unfocused        $norm-bg    $norm-bg    $norm-fg    $sel-bg     $norm-bg
+client.urgent           $urgent-bg  $urgent-bg  $urgent-fg  $urgent-fg  $urgent-bg
+
+font pango:Hack Nerd Font, monospace 10
+
 exec_always "systemctl --user restart kanshi.service"
 exec "autotiling-rs -l 2"
 exec wl-paste -t text --watch clipman store --max-items 1024

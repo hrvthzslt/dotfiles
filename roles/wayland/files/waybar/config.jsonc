@@ -48,6 +48,10 @@
     "exec": "nmcli c show --active | grep -wq 'vpn' && echo '󰢭 '",
     "interval": 3,
   },
+  "sway/language": {
+    "format": "{short}",
+    "on-click": "swaymsg input type:keyboard xkb_switch_layout next",
+  },
   "keyboard-state": {
     "numlock": true,
     "capslock": true,
