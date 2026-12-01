@@ -16,13 +16,17 @@ export LC_ALL="en_US.UTF-8"
 
 # export path
 pathremove() {
-  PATH=${PATH//:"$1:"/:}
-  PATH=${PATH/#"$1:"/}
-  PATH=${PATH/%":$1"/}
+  local path=":$PATH:"
+  while [[ $path == *":$1:"* ]]; do
+    path=${path//":$1:"/:}
+  done
+  path=${path#:}
+  PATH=${path%:}
 }
 export pathremove
 
 pathprepend() {
+  local arg
   for arg in "$@"; do
     test -d "$arg" || continue
     pathremove "$arg"
@@ -35,11 +39,13 @@ pathprepend \
   "$HOME"/.opencode/bin \
   "$HOME"/.cargo/bin \
   "/usr/local/go/bin" \
+  "/var/lib/flatpak/exports/bin" \
   "$HOME/go/bin" \
   "$HOME/.local/share/nvim/mason/bin" \
   "$HOME/.local/bin/npm_packages/bin" \
   "$HOME/.local/bin/toolbox" \
   "$HOME/.local/bin" \
+  "$HOME/.local/share/flatpak/exports/bin" \
   "$HOME/bin" \
   "$HOME/.nix-profile/bin"
 
@@ -63,8 +69,12 @@ fi
 
 # nvm
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"                   # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
+if test -d "$NVM_DIR"; then
+  # shellcheck disable=SC1091
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
+  # shellcheck disable=SC1091
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
+fi
 
 eval "$(fzf --bash)"
 
