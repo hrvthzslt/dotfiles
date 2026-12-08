@@ -32,7 +32,7 @@ default_border pixel 2
 
 for_window [title="wdisplays|Bluetooth Devices|Network Connections"] floating enable
 for_window [app_id="com.github.hluk.copyq"] floating enable
-for_window [app_id="floating_foot"] floating enable, resize set 50 ppt 60 ppt, move position center
+for_window [app_id="floating_foot"] floating enable, resize set 40 ppt 50 ppt, move position center
 
 gaps inner 2
 gaps outer 2
@@ -72,6 +72,7 @@ set $browser helium --ozone-platform-hint=auto --ozone-platform=wayland
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 # Requires: desktop-backgrounds-compat, swaybg, jxl-pixbuf-loader
 output * bg /usr/share/backgrounds/default.jxl fill
+output * allow_tearing yes
 #
 # Example configuration:
 #
@@ -218,6 +219,9 @@ output * bg /usr/share/backgrounds/default.jxl fill
 
     # Swap focus between the tiling area and the floating area
     bindsym $mod+space focus mode_toggle
+
+    # Sticky window for following trough workspaces
+    bindsym $mod+Shift+f sticky toggle
 
     # Move focus to the parent container
     # bindsym $mod+a focus parent
