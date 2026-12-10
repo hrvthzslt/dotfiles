@@ -29,6 +29,9 @@ exec wl-paste -t text --watch clipman store --max-items 1024
 exec clipman restore
 
 default_border pixel 2
+titlebar_border_thickness 0
+titlebar_padding 0
+font pango:monospace 0.1
 
 for_window [title="wdisplays|Bluetooth Devices|Network Connections"] floating enable
 for_window [app_id="com.github.hluk.copyq"] floating enable

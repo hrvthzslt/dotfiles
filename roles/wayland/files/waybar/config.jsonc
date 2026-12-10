@@ -10,6 +10,7 @@
     "sway/workspaces",
     "sway/mode",
     "sway/scratchpad",
+        "custom/window-count",
     "sway/window",
   ],
   "modules-center": [],
@@ -47,6 +48,11 @@
     "format": "{}",
     "exec": "nmcli c show --active | grep -wq 'vpn' && echo '󰢭 '",
     "interval": 3,
+  },
+  "custom/window-count": {
+    "exec": "~/.config/waybar/scripts/count-windows.sh",
+    "format": " [{}]",
+    "tooltip": false,
   },
   "sway/language": {
     "format": "{short}",
